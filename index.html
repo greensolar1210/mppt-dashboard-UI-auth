@@ -26,7 +26,7 @@
     return;
   }
 
-  const MPPT_API_ORIGIN = "http://127.0.0.1:8000";
+  const MPPT_API_ORIGIN = "https://auth.onvoroa.com";
   const originalFetch = window.fetch.bind(window);
 
   window.fetch = async (input, init = {}) => {
@@ -2850,7 +2850,7 @@ html, body {
 </div>
 </header>
 <div class="toolbar dashboard-toolbar">
-<input id="apiUrl" type="hidden" value="http://127.0.0.1:8000/api/telemetry"/>
+<input id="apiUrl" type="hidden" value="https://auth.onvoroa.com/api/telemetry"/>
 <div class="filter-field">
 <label for="dateFromTop">From Date</label><input id="dateFromTop" type="date"/>
 </div>
@@ -3029,7 +3029,7 @@ html, body {
 
 
 <script>
-      const DEFAULT_API = "http://127.0.0.1:8000/api/telemetry";
+      const DEFAULT_API = "https://auth.onvoroa.com/api/telemetry";
       const CONFIGURATION_API =
   DEFAULT_API.replace(/\/telemetry\/?$/, "/configuration");
       let selected = null;
@@ -5585,7 +5585,7 @@ async function logout() {
         localStorage.getItem("mppt_access_token");
 
     try {
-        await fetch("http://127.0.0.1:8000/api/auth/logout", {
+        await fetch("https://auth.onvoroa.com/api/auth/logout", {
             method: "POST",
             headers: {
                 "Authorization": `Bearer ${token}`
